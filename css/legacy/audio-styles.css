@@ -1,0 +1,380 @@
+/* Audio Component Styles - css/audio-styles.css */
+
+.audio-controls {
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.playback-section, .export-section {
+    margin-bottom: 20px;
+}
+
+.control-row {
+    display: flex;
+    gap: 15px;
+    margin: 15px 0;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.form-group.inline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+}
+
+.form-group.inline label {
+    margin: 0;
+    white-space: nowrap;
+}
+
+.form-group.inline input,
+.form-group.inline select {
+    width: auto;
+    min-width: 120px;
+}
+
+.duration-editor {
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    border: 2px solid #e5e7eb;
+    margin-bottom: 20px;
+}
+
+.duration-timeline {
+    display: flex;
+    gap: 10px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 15px 0;
+    min-height: 120px;
+    align-items: center;
+}
+
+.duration-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 80px;
+    padding: 10px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.duration-block:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.duration-block.selected {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5), 0 5px 20px rgba(102, 126, 234, 0.6);
+    transform: scale(1.1);
+}
+
+.duration-block.playing {
+    animation: pulse 0.5s ease-in-out;
+    background: linear-gradient(135deg, var(--success), #00ff00);
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.duration-block .chord-label {
+    font-weight: 600;
+    font-size: 0.9em;
+    margin-bottom: 10px;
+    font-family: 'Courier New', monospace;
+}
+
+.duration-block .duration-value {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+.duration-block .duration-controls {
+    display: flex;
+    gap: 5px;
+    margin-top: 5px;
+}
+
+.duration-btn {
+    width: 25px;
+    height: 25px;
+    border: 2px solid white;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+
+.duration-btn:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.duration-controls {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+.substitution-preview {
+    padding: 20px;
+    background: linear-gradient(135deg, #f0f4ff, #faf0ff);
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.substitution-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.substitution-option {
+    padding: 10px;
+    background: white;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+}
+
+.substitution-option:hover {
+    background: var(--primary);
+    color: white;
+    transform: scale(1.05);
+}
+
+.substitution-option .chord-name {
+    font-weight: 600;
+    font-size: 1.1em;
+}
+
+.substitution-option .chord-function {
+    font-size: 0.8em;
+    color: #6b7280;
+    margin-top: 5px;
+}
+
+.substitution-option:hover .chord-function {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.playback-visualizer {
+    padding: 20px;
+    background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+    border-radius: 10px;
+    margin-top: 20px;
+    color: white;
+}
+
+.current-chord-display {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.current-chord-display .label {
+    color: #00ff00;
+    font-size: 0.9em;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.current-chord-display .chord-name {
+    display: block;
+    font-size: 2em;
+    font-weight: bold;
+    margin-top: 10px;
+    font-family: 'Courier New', monospace;
+}
+
+.progress-bar {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00ff00, var(--success));
+    width: 0%;
+    transition: width 0.2s linear;
+}
+
+.play-icon, .stop-icon {
+    display: inline-block;
+    margin-right: 5px;
+}
+
+/* Generated Sequence Controls */
+.generated-sequence-controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+.generated-sequence-controls .btn {
+    font-size: 0.9em;
+    padding: 8px 12px;
+}
+
+/* Duration Edit Modal */
+.duration-edit-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    z-index: 10000;
+    max-width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 9999;
+}
+
+.temp-duration-editor {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.temp-duration-editor > div {
+    text-align: center;
+    padding: 10px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border-radius: 8px;
+}
+
+.temp-duration-editor input {
+    width: 60px;
+    text-align: center;
+    margin-top: 5px;
+    padding: 5px;
+    border: 2px solid white;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    font-weight: bold;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .duration-timeline {
+        padding: 10px;
+    }
+    
+    .duration-block {
+        min-width: 60px;
+        padding: 8px;
+    }
+    
+    .duration-block .chord-label {
+        font-size: 0.8em;
+    }
+    
+    .duration-block .duration-value {
+        font-size: 1em;
+    }
+    
+    .control-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .form-group.inline {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .form-group.inline input,
+    .form-group.inline select {
+        width: 100%;
+    }
+    
+    .generated-sequence-controls {
+        flex-direction: column;
+    }
+    
+    .generated-sequence-controls .btn {
+        width: 100%;
+    }
+}
+
+/* Loading and Status Indicators */
+.audio-loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Accessibility */
+.duration-block:focus,
+.duration-btn:focus,
+.substitution-option:focus {
+    outline: 3px solid var(--info);
+    outline-offset: 2px;
+}
+
+/* Disabled State */
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Animation for module appearance */
+#audioModule {
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
